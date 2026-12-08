@@ -30,9 +30,15 @@ final class NightAnalysisSupport {
                 .map(NightAnalysisSupport::nightDate)
                 .orElseThrow();
         LocalDate last = sessions.stream()
-                .flatMap(s -> Stream.of(nightDate(s.start()), s.end().toLocalDate()))
+                .map(SleepingSession::end)
                 .max(Comparator.naturalOrder())
+                .map(LocalDateTime::toLocalDate)
                 .orElseThrow();
+
+        if (first.isAfter(last)) {
+            return Stream.empty();
+        }
+
         return first.datesUntil(last.plusDays(1));
     }
 

@@ -112,7 +112,7 @@ public final class SleepTestCases {
     }
 
     static void sleeplessEvening() {
-        eq(1L, nights("01.10.25 17:00;01.10.25 23:00;NORMAL"));
+        eq(0L, nights("01.10.25 17:00;01.10.25 23:00;NORMAL"));
     }
 
     static void sleeplessMorning() {
@@ -144,7 +144,7 @@ public final class SleepTestCases {
     }
 
     static void noonBoundary() {
-        eq(1L, nights("01.10.25 12:00;01.10.25 13:00;GOOD"));
+        eq(0L, nights("01.10.25 12:00;01.10.25 13:00;GOOD"));
     }
 
     static void longSession() {
@@ -152,7 +152,7 @@ public final class SleepTestCases {
     }
 
     static void finalEvening() {
-        eq(1L, nights("01.10.25 23:00;02.10.25 08:00;GOOD", "02.10.25 17:00;02.10.25 23:00;NORMAL"));
+        eq(0L, nights("01.10.25 23:00;02.10.25 08:00;GOOD", "02.10.25 17:00;02.10.25 23:00;NORMAL"));
     }
 
     static void noFutureNightAfterLongMorning() {
